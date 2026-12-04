@@ -29,11 +29,10 @@ Sistema completo de gestión de parqueadero desarrollado en Java con JavaFX y My
    ```
 
 2. **Configurar la conexión**:
-   - El archivo `DatabaseConnection.java` está configurado con:
-     - Usuario: `root`
-     - Contraseña: `1234`
-     - Base de datos: `parqueadero`
-   - Si necesitas cambiar estos valores, edita `src/main/java/com/parqueadero/util/DatabaseConnection.java`
+   - La conexión usa la base de datos `parqueadero` en `localhost`.
+   - El usuario se configura con la variable `PARQUEADERO_DB_USER` (por defecto `root`).
+   - Define la contraseña con `PARQUEADERO_DB_PASSWORD` antes de ejecutar la aplicación.
+   - No guardes contraseñas en el código fuente.
 
 3. **Compilar el proyecto**:
    ```bash

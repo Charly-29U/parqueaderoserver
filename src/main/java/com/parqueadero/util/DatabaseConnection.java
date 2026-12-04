@@ -12,8 +12,8 @@ public class DatabaseConnection {
                     + "&allowPublicKeyRetrieval=true"
                     + "&serverTimezone=UTC";
 
-    private static final String USER = "root";
-    private static final String PASSWORD = "mondongo"; // tu clave está bien aquí
+    private static final String USER = System.getenv().getOrDefault("PARQUEADERO_DB_USER", "root");
+    private static final String PASSWORD = System.getenv().getOrDefault("PARQUEADERO_DB_PASSWORD", "");
 
     /**
      * Devuelve SIEMPRE una nueva conexión.
