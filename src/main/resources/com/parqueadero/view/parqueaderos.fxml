@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ParqueaderosController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Gestión de Parqueaderos (Sucursales)"
+               styleClass="label-title"/>
+
+        <SplitPane dividerPositions="0.6">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Lista de Parqueaderos" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <TableView fx:id="tablaParqueaderos" prefHeight="400">
+                    <columns>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+                        <TableColumn fx:id="colDireccion" text="Dirección" prefWidth="200"/>
+                        <TableColumn fx:id="colCiudad" text="Ciudad" prefWidth="150"/>
+                        <TableColumn fx:id="colActivo" text="Activo" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Datos del Parqueadero" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="10" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="250" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Dirección:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtDireccion" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Ciudad:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="txtCiudad" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Cantidad de Cupos:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <TextField fx:id="txtCantidadCupos" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                    <Label text="Activo:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <CheckBox fx:id="chkActivo" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnCrear" text="Crear" onAction="#crearParqueadero"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizarParqueadero"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    <Button text="Nuevo" onAction="#limpiarFormulario"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </VBox>
+
+</ScrollPane>
+

@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.UsuarioController"
+            stylesheets="@styles.css">
+
+    <!-- TÍTULO SUPERIOR -->
+    <top>
+        <Label text="Gestión de Usuarios"
+               styleClass="label-title"
+               BorderPane.alignment="CENTER">
+            <font>
+                <Font size="22"/>
+            </font>
+            <padding>
+                <Insets top="15" bottom="15"/>
+            </padding>
+        </Label>
+    </top>
+
+    <!-- CONTENIDO PRINCIPAL EN DOS COLUMNAS -->
+    <center>
+        <HBox spacing="20" alignment="TOP_CENTER">
+            <padding>
+                <Insets top="20" left="20" right="20" bottom="20"/>
+            </padding>
+
+            <!-- COLUMNA: TABLA -->
+            <VBox spacing="10">
+                <Label text="Usuarios registrados:"/>
+                <TableView fx:id="tablaUsuarios" prefWidth="600" prefHeight="450">
+
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                        <TableColumn fx:id="colPlaca" text="Placa" prefWidth="120"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                        <TableColumn fx:id="colTipo" text="Tipo" prefWidth="120"/>
+                        <TableColumn fx:id="colCorreo" text="Correo" prefWidth="150"/>
+                    </columns>
+
+                </TableView>
+            </VBox>
+
+            <!-- COLUMNA: FORMULARIO -->
+            <VBox spacing="12" prefWidth="280">
+
+                <Label text="Formulario de Usuario:"/>
+
+                <Label text="ID:"/>
+                <TextField fx:id="txtId" editable="false"/>
+
+                <Label text="Placa:"/>
+                <TextField fx:id="txtPlaca"/>
+
+                <Label text="Nombre:"/>
+                <TextField fx:id="txtNombre"/>
+
+                <Label text="Tipo Vehículo:"/>
+                <ComboBox fx:id="comboTipo"/>
+
+                <Label text="Correo:"/>
+                <TextField fx:id="txtCorreo"/>
+
+                <!-- NUEVO: CUPOS -->
+                <Label text="Cupo:"/>
+                <ComboBox fx:id="cmbCupo" prefWidth="200"/>
+
+                <!-- NUEVO: GENERAR TICKET -->
+                <CheckBox fx:id="chkGenerarTicket"
+                          text="Generar ticket al guardar"/>
+
+                <!-- BOTONES -->
+                <HBox spacing="10" alignment="CENTER">
+
+                    <Button fx:id="btnNuevo"
+                            text="Nuevo"
+                            styleClass="button-success"
+                            prefWidth="80"/>
+
+                    <Button fx:id="btnGuardar"
+                            text="Guardar"
+                            styleClass="button-primary"
+                            prefWidth="80"/>
+
+                    <!--                    <Button fx:id="btnEliminar"-->
+                    <!--                            text="Eliminar"-->
+                    <!--                            disable="true"-->
+                    <!--                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"-->
+                    <!--                            prefWidth="80"/>-->
+                </HBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+</BorderPane>

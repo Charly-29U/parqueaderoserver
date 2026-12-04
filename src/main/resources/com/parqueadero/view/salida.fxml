@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.parqueadero.controller.SalidaController"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Registro de Salida"
+               styleClass="label-title"/>
+
+        <!-- BUSCAR TICKET -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Buscar por código o placa:"/>
+            <TextField fx:id="txtBuscar" prefWidth="300"/>
+            <Button fx:id="btnBuscar"
+                    onAction="#buscarTicket"
+                    text="🔍 Buscar"
+                    styleClass="button-primary"/>
+        </HBox>
+
+        <Button fx:id="btnEscanearQR"
+                text="📷 Escanear QR"
+                styleClass="button-info"/>
+
+        <!-- INFORMACION DEL TICKET -->
+        <VBox fx:id="vboxInfo" spacing="10"
+              style="-fx-padding: 20; -fx-background-color: white;
+                     -fx-border-color: #bdc3c7; -fx-border-radius: 5;"
+              visible="false">
+
+            <Label text="Información del Ticket"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="lblPlaca" style="-fx-font-size: 14px;"/>
+            <Label fx:id="lblFechaEntrada" style="-fx-font-size: 14px;"/>
+            <Label fx:id="lblTiempoEstacionado" style="-fx-font-size: 14px;"/>
+            <Label fx:id="lblCupo" style="-fx-font-size: 14px;"/>
+            <Label fx:id="lblMontoCalculado"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #27ae60;"/>
+
+            <Separator/>
+
+            <Label text="Valor a Pagar:"/>
+            <TextField fx:id="txtValorPagado" prefWidth="200"/>
+
+            <Label text="Cambio:"/>
+            <Label fx:id="lblCambio" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+            <!-- BOTÓN DE COBRAR -->
+            <Button fx:id="btnRegistrarSalida"
+                    onAction="#registrarSalida"
+                    prefWidth="250" prefHeight="45"
+                    text="💵 Registrar Salida y Cobrar"
+                    styleClass="button-danger"/>
+
+            <!-- NUEVO: BOTÓN DE ANULAR TICKET -->
+            <Button fx:id="btnanularTicket"
+                    onAction="#anularTicket"
+                    prefWidth="250" prefHeight="45"
+                    text="⚠️ Anular Ticket"
+                    styleClass="button-warning"/>
+
+            <!-- BOTÓN DE FACTURA ELECTRÓNICA -->
+            <Button fx:id="btnFacturaElectronica"
+                    onAction="#generarYEnviarFacturaElectronica"
+                    prefWidth="250" prefHeight="45"
+                    text="📄 Generar Factura Electrónica"
+                    styleClass="button-info"/>
+
+        </VBox>
+    </VBox>
+
+</ScrollPane>

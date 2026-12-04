@@ -1,0 +1,261 @@
+/* ===================================
+   ESTILOS GENERALES DE LA APLICACIÓN
+=================================== */
+
+/* --- Botones Generales --- */
+.button {
+    -fx-background-color: #0078D7;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-radius: 8px;
+    -fx-padding: 10px 20px;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-alignment: center-left;
+}
+
+.button:hover {
+    -fx-background-color: #005a9e;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 8, 0, 0, 3);
+}
+
+.button:pressed {
+    -fx-background-color: #004578;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+/* Variantes */
+.button-primary { -fx-background-color: #0078D7; }
+.button-primary:hover { -fx-background-color: #005a9e; }
+
+.button-secondary { -fx-background-color: #6c757d; }
+.button-secondary:hover { -fx-background-color: #5a6268; }
+
+.button-success { -fx-background-color: #28a745; }
+.button-success:hover { -fx-background-color: #218838; }
+
+.button-danger { -fx-background-color: #dc3545; }
+.button-danger:hover { -fx-background-color: #c82333; }
+
+.button-warning {
+    -fx-background-color: #ffc107;
+    -fx-text-fill: #212529;
+}
+.button-warning:hover { -fx-background-color: #e0a800; }
+
+.button-info { -fx-background-color: #17a2b8; }
+.button-info:hover { -fx-background-color: #138496; }
+
+/* ===================================
+   CAMPOS DE TEXTO
+=================================== */
+
+.text-field, .password-field, .login-field {
+    -fx-background-color: white;
+    -fx-border-color: #ced4da;
+    -fx-border-radius: 5px;
+    -fx-background-radius: 5px;
+    -fx-padding: 8px;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #0078D7;
+    -fx-border-width: 2px;
+}
+
+/* Campos login especiales */
+.login-field {
+    -fx-background-radius: 10;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-background-color: rgba(0, 0, 0, 0.35);
+    -fx-border-color: rgba(255, 255, 255, 0.25);
+    -fx-border-radius: 10;
+}
+
+.login-field:focused {
+    -fx-background-color: rgba(0, 0, 0, 0.50);
+    -fx-border-color: #4c9dff;
+    -fx-text-fill: white;
+}
+
+/* ===================================
+   LABELS
+=================================== */
+
+.label { -fx-text-fill: #333; }
+.label-title { -fx-font-size: 18px; -fx-font-weight: bold; }
+.label-subtitle { -fx-font-size: 12px; -fx-text-fill: #777; }
+.label-error { -fx-text-fill: #ff6666; -fx-font-size: 14px; }
+.label-success { -fx-text-fill: #28a745; -fx-font-size: 12px; }
+
+/* ===================================
+   PANEL / CARD
+=================================== */
+
+.panel, .card {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 2);
+}
+
+.card { -fx-padding: 20px; }
+
+/* ===================================
+   TABLAS
+=================================== */
+
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #dee2e6;
+    -fx-border-radius: 5px;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f8f9fa;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #0078D7;
+    -fx-text-background-color: white;
+}
+
+.table-row-cell:hover { -fx-background-color: #e9ecef; }
+
+/* ===================================
+   LOGIN (GLASS UI)
+=================================== */
+
+.login-container {
+    -fx-background-color: transparent;
+}
+
+/* ← ARREGLADO: menos blanco, deja ver el video */
+.login-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.06);
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255, 255, 255, 0.20);
+    -fx-border-width: 1.2;
+    -fx-border-radius: 20;
+    -fx-padding: 25;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.45), 20, 0.25, 0, 0);
+}
+
+.login-title {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.login-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #e8e8e8;
+}
+
+/* Botón login */
+.login-button {
+    -fx-background-color: rgba(0, 119, 255, 0.85);
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.40), 12, 0.2, 0, 3);
+}
+
+.login-button:hover { -fx-background-color: rgba(51, 153, 255, 0.95); }
+.login-button:pressed { -fx-background-color: rgba(0, 84, 180, 0.95); }
+
+/* ← ARREGLADO: logo más abajo */
+.login-logo {
+    -fx-max-width: 180;
+    -fx-max-height: 180;
+    -fx-padding: 40 0 20 0;
+}
+
+/* ===================================
+   VIDEO BACKGROUND
+=================================== */
+
+.video-background {
+    -fx-opacity: 1;
+}
+
+/* ===================================
+   BARRAS / MENÚS / SIDEBAR
+=================================== */
+
+.menu-bar {
+    -fx-background-color: #2c3e50;
+}
+
+.menu-bar .label { -fx-text-fill: white; }
+
+.main-container { -fx-background-color: #f8f9fa; }
+
+.sidebar { -fx-background-color: #34495e; }
+
+.sidebar-button {
+    -fx-background-color: #3498db;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-padding: 12px 15px;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-alignment: center-left;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.15), 4, 0, 0, 2);
+    -fx-min-height: 45px;
+}
+
+.sidebar-button:hover {
+    -fx-background-color: #2980b9;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.sidebar-button:pressed {
+    -fx-background-color: #21618c;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.button-empleados { -fx-background-color: #3498db; }
+.button-usuarios { -fx-background-color: #3498db; }
+.button-mensualidades { -fx-background-color: #16a085; }
+.button-tarifas { -fx-background-color: #9b59b6; }
+.button-cupos { -fx-background-color: #16a085; }
+.button-parqueaderos { -fx-background-color: #1abc9c; }
+.button-cajas { -fx-background-color: #8e44ad; }
+.button-reportes { -fx-background-color: #f39c12; }
+.button-auditoria { -fx-background-color: #e74c3c; }
+.button-configuracion { -fx-background-color: #e67e22; }
+.button-entrada { -fx-background-color: #27ae60; }
+.button-salida { -fx-background-color: #e74c3c; }
+.button-vehiculos { -fx-background-color: #9b59b6; }
+.button-turno { -fx-background-color: #27ae60; }
+.button-turno-cerrar { -fx-background-color: #c039b; }
+
+/* ===================================
+   VISUAL EXTRA
+=================================== */
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2c3e50;
+}
+
+.section-divider {
+    -fx-background-color: #ecf0f1;
+    -fx-pref-height: 1px;
+}
+
+.button-group { -fx-spacing: 10px; -fx-padding: 10px; }
+.button-icon { -fx-font-size: 16px; }

@@ -1,0 +1,335 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.chart.*?>
+<?import java.lang.String?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ReportesController"
+            fitToWidth="true"
+            style="-fx-background: white;"
+            stylesheets="@styles.css">
+
+
+    <content>
+        <VBox spacing="20" style="-fx-padding: 30;">
+            <!-- Título y Descripción -->
+            <VBox spacing="5">
+                <Label text="📊 Panel de Reportes y Análisis"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Análisis completo de ingresos, operaciones y rendimiento del parqueadero"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+            </VBox>
+
+            <!-- Filtros -->
+            <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="📅 Filtros de Período" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                    <Pane HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnGenerarReporte"
+                            text="🔄 Generar Reporte"
+                            onAction="#generarReporte"
+                            style="-fx-padding: 10 30; -fx-font-weight: bold; -fx-font-size: 14px; -fx-background-color: #3498db; -fx-text-fill: white; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                </HBox>
+                <Separator style="-fx-padding: 5 0;"/>
+                <HBox spacing="20" alignment="CENTER_LEFT">
+                    <VBox spacing="5">
+                        <Label text="Fecha Inicio" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                        <DatePicker fx:id="dpFechaInicio" style="-fx-pref-width: 200; -fx-pref-height: 35;"/>
+                    </VBox>
+                    <VBox spacing="5">
+                        <Label text="Fecha Fin" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #34495e;"/>
+                        <DatePicker fx:id="dpFechaFin" style="-fx-pref-width: 200; -fx-pref-height: 35;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Resumen Ejecutivo -->
+            <VBox spacing="10" style="-fx-background-color: #ecf0f1; -fx-padding: 20; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="📊 Resumen Ejecutivo" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Vista general de los indicadores más importantes del período seleccionado. Use los filtros de fecha para analizar diferentes períodos."
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+            </VBox>
+
+            <!-- KPIs -->
+            <VBox spacing="10">
+                <Label text="📈 Indicadores Clave de Rendimiento (KPIs)" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <GridPane hgap="15" vgap="15" style="-fx-padding: 10;">
+                    <!-- Fila 1 -->
+                    <VBox fx:id="kpiIngresosTotales" GridPane.columnIndex="0" GridPane.rowIndex="0"
+                          style="-fx-background-color: #3498db; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblIngresosTotales" text="\$0.00"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Ingresos Totales"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiIngresosTickets" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                          style="-fx-background-color: #2ecc71; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblIngresosTickets" text="\$0.00"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Ingresos Tickets"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiIngresosMensualidades" GridPane.columnIndex="2" GridPane.rowIndex="0"
+                          style="-fx-background-color: #95a5a6; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblIngresosMensualidades" text="\$0.00"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Ingresos Mensualidades"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiCantidadTickets" GridPane.columnIndex="3" GridPane.rowIndex="0"
+                          style="-fx-background-color: #34495e; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCantidadTickets" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Cantidad Tickets"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <!-- Fila 2 -->
+                    <VBox fx:id="kpiCantidadMensualidades" GridPane.columnIndex="0" GridPane.rowIndex="1"
+                          style="-fx-background-color: #9b59b6; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCantidadMensualidades" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Cantidad Mensualidades"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiCuposTotal" GridPane.columnIndex="1" GridPane.rowIndex="1"
+                          style="-fx-background-color: #16a085; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCuposTotal" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Total Cupos"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiCuposDisponibles" GridPane.columnIndex="2" GridPane.rowIndex="1"
+                          style="-fx-background-color: #27ae60; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCuposDisponibles" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Cupos Disponibles"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+
+                    <VBox fx:id="kpiCuposOcupados" GridPane.columnIndex="3" GridPane.rowIndex="1"
+                          style="-fx-background-color: #e74c3c; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 200; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCuposOcupados" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="Cupos Ocupados"
+                               style="-fx-font-size: 12px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+
+            <!-- KPIs Cupos - Fila 3 -->
+            <VBox spacing="10">
+                <Label text="🅿 Estado de Cupos en el Sistema" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <HBox spacing="15">
+                    <VBox style="-fx-background-color: #95a5a6; -fx-padding: 20; -fx-background-radius: 6; -fx-pref-width: 220; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);"
+                          alignment="CENTER">
+                        <Label fx:id="lblCuposMantenimiento" text="0"
+                               style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label text="En Mantenimiento"
+                               style="-fx-font-size: 13px; -fx-text-fill: rgba(255,255,255,0.9);"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+
+            <!-- Sección de Gráficas -->
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ffffff; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="📊 Análisis Visual y Gráficas" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Visualización interactiva de datos para análisis rápido y toma de decisiones"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                <TabPane tabClosingPolicy="UNAVAILABLE" prefHeight="400" style="-fx-padding: 10;">
+                    <Tab text="Tickets vs Mensualidades">
+                        <VBox spacing="10" style="-fx-padding: 15;">
+                            <Label text="Comparación directa entre ingresos por tickets y mensualidades"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-padding: 0 0 10 0;"/>
+                            <!-- Barras más delgadas -->
+                            <BarChart fx:id="graficaDistribucionIngresos"
+                                      prefHeight="350"
+                                      categoryGap="140"
+                                      barGap="5">
+                                <xAxis>
+                                    <CategoryAxis label="Tipo de Ingreso"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Ingresos ($)"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </Tab>
+                    <Tab text="Ingresos por Parqueadero">
+                        <VBox spacing="10" style="-fx-padding: 15;">
+                            <Label text="Comparativa simple de ingresos totales entre sucursales"
+                                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-padding: 0 0 10 0;"/>
+                            <!-- Barras más delgadas -->
+                            <BarChart fx:id="graficaIngresosParqueaderos"
+                                      prefHeight="350"
+                                      categoryGap="120"
+                                      barGap="5">
+
+                                <xAxis>
+                                    <CategoryAxis label="Parqueaderos"/>
+                                </xAxis>
+                                <yAxis>
+                                    <NumberAxis label="Ingresos ($)"/>
+                                </yAxis>
+                            </BarChart>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+
+            <!-- TabPane para alternar entre Tickets y Mensualidades -->
+            <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: #ffffff; -fx-background-radius: 8; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);">
+                <Label text="📋 Tablas de Datos Detalladas" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+                <Label text="Información detallada y exportable para análisis profundo"
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+                <TabPane fx:id="tabPaneTablas" tabClosingPolicy="UNAVAILABLE" prefHeight="500" style="-fx-padding: 10;">
+                    <!-- Tab de Tickets -->
+                    <Tab text="Tickets">
+                        <VBox spacing="10" style="-fx-padding: 15;">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="Tabla de Tickets" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblTotalIngresosTickets" text="Total Ingresos: $0.00"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+                            </HBox>
+                            <TableView fx:id="tablaTickets" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colPlaca" text="Placa" prefWidth="110"/>
+                                    <TableColumn fx:id="colFechaEntrada" text="Fecha Entrada" prefWidth="170"/>
+                                    <TableColumn fx:id="colFechaSalida" text="Fecha Salida" prefWidth="170"/>
+                                    <TableColumn fx:id="colValor" text="Valor Pagado" prefWidth="130"/>
+
+                                    <!-- ✅ NUEVAS COLUMNAS -->
+                                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="130"/>
+                                    <TableColumn fx:id="colMotivoAnulacion" text="Motivo Anulación" prefWidth="200"/>
+                                </columns>
+                            </TableView>
+
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Mensualidades -->
+                    <Tab text="Mensualidades">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <HBox spacing="15" alignment="CENTER_LEFT">
+                                <Label text="Tabla de Mensualidades" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                                <Pane HBox.hgrow="ALWAYS"/>
+                                <Label fx:id="lblTotalIngresosMensualidades" text="Total Ingresos: $0.00"
+                                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #2ecc71;"/>
+                            </HBox>
+                            <TableView fx:id="tablaMensualidades" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colMensualidadUsuario" text="Usuario" prefWidth="150"/>
+                                    <TableColumn fx:id="colMensualidadFechaInicio" text="Fecha Inicio" prefWidth="140"/>
+                                    <TableColumn fx:id="colMensualidadFechaFin" text="Fecha Fin" prefWidth="140"/>
+                                    <TableColumn fx:id="colMensualidadValor" text="Valor Pagado" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Cupos por Parqueadero -->
+                    <Tab text="Cupos por Parqueadero">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <Label text="Distribución de Cupos por Parqueadero" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tablaCuposPorParqueadero" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colCuposParqueadero" text="Parqueadero" prefWidth="200"/>
+                                    <TableColumn fx:id="colCuposTotal" text="Total" prefWidth="80"/>
+                                    <TableColumn fx:id="colCuposDisponibles" text="Disponibles" prefWidth="100"/>
+                                    <TableColumn fx:id="colCuposOcupados" text="Ocupados" prefWidth="90"/>
+                                    <TableColumn fx:id="colCuposReservados" text="Reservados" prefWidth="100"/>
+                                    <TableColumn fx:id="colCuposMant" text="Mantenimiento" prefWidth="120"/>
+                                    <TableColumn fx:id="colCuposOcupacion" text="Ocupación %" prefWidth="110"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Empleados -->
+                    <Tab text="Empleados">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <Label text="Rendimiento de Empleados" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tablaEmpleados" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colEmpleadoNombre" text="Empleado" prefWidth="200"/>
+                                    <TableColumn fx:id="colEmpleadoRol" text="Rol" prefWidth="100"/>
+                                    <TableColumn fx:id="colEmpleadoParqueadero" text="Parqueadero" prefWidth="150"/>
+                                    <TableColumn fx:id="colEmpleadoTickets" text="Tickets Procesados" prefWidth="150"/>
+                                    <TableColumn fx:id="colEmpleadoIngresos" text="Ingresos Generados" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Parqueaderos -->
+                    <Tab text="Parqueaderos">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <Label text="Comparativa de Parqueaderos" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tablaParqueaderos" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colParqueaderoNombre" text="Parqueadero" prefWidth="200"/>
+                                    <TableColumn fx:id="colParqueaderoCiudad" text="Ciudad" prefWidth="150"/>
+                                    <TableColumn fx:id="colParqueaderoTickets" text="Tickets" prefWidth="100"/>
+                                    <TableColumn fx:id="colParqueaderoMensualidades" text="Mensualidades" prefWidth="120"/>
+                                    <TableColumn fx:id="colParqueaderoIngresos" text="Ingresos Totales" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Top Placas -->
+                    <Tab text="Top Clientes">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <Label text="Top 10 Clientes Más Frecuentes" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tablaTopPlacas" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colTopPlaca" text="Placa" prefWidth="120"/>
+                                    <TableColumn fx:id="colTopNombre" text="Nombre" prefWidth="200"/>
+                                    <TableColumn fx:id="colTopTipo" text="Tipo Vehículo" prefWidth="120"/>
+                                    <TableColumn fx:id="colTopVisitas" text="Visitas" prefWidth="100"/>
+                                    <TableColumn fx:id="colTopGastado" text="Total Gastado" prefWidth="150"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+
+                    <!-- Tab de Tipo de Vehículo -->
+                    <Tab text="Tipo de Vehículo">
+                        <VBox spacing="10" style="-fx-padding: 15%;">
+                            <Label text="Análisis por Tipo de Vehículo" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                            <TableView fx:id="tablaTipoVehiculo" prefHeight="450">
+                                <columns>
+                                    <TableColumn fx:id="colTipoVehiculo" text="Tipo" prefWidth="150"/>
+                                    <TableColumn fx:id="colTipoCantidad" text="Cantidad Tickets" prefWidth="150"/>
+                                    <TableColumn fx:id="colTipoIngresos" text="Ingresos" prefWidth="150"/>
+                                    <TableColumn fx:id="colTipoPromedio" text="Promedio Ticket" prefWidth="150"/>
+                                    <TableColumn fx:id="colTipoTiempo" text="Tiempo Promedio (min)" prefWidth="180"/>
+                                </columns>
+                            </TableView>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

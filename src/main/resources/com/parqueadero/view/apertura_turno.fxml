@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parqueadero.controller.AperturaTurnoController"
+      spacing="15" style="-fx-padding: 20;"
+      stylesheets="@styles.css">
+    <Label text="Apertura de Turno" styleClass="label-title"/>
+    
+    <Separator/>
+    
+    <VBox spacing="10">
+        <Label text="Caja Asignada:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <TextField fx:id="txtCajaAsignada" 
+                   promptText="Caja asignada por el administrador"
+                   editable="false"
+                   prefWidth="300"/>
+        <Label text="La caja ha sido asignada por el administrador y no puede ser modificada."
+               style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+    </VBox>
+    
+    <VBox spacing="10">
+        <Label text="Monto Inicial:" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        <TextField fx:id="txtMontoInicial" 
+                   promptText="Ej: 200000"
+                   prefWidth="300"/>
+        <Label text="Ingrese el monto inicial que hay en la caja al momento de abrir el turno."
+               style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+    </VBox>
+    
+    <Label fx:id="lblMensaje" 
+           wrapText="true"
+           style="-fx-font-size: 12px;"/>
+    
+    <Separator/>
+    
+    <HBox spacing="10">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cancelar" 
+                onAction="#cancelar"
+                style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+        <Button fx:id="btnAbrirTurno"
+                text="Abrir Turno" 
+                onAction="#abrirTurno"
+                style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        <Button fx:id="btnCorregirCierre"
+                text="Corregir Cierre Rechazado"
+                visible="false"
+                onAction="#abrirCorreccionCierre"
+                style="-fx-background-color: #d9534f; -fx-text-fill: white; -fx-font-weight: bold;" />
+    </HBox>
+</VBox>

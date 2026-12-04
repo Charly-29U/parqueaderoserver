@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.UsuariosController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Gestión de Empleados"
+               styleClass="label-title"/>
+
+        <SplitPane dividerPositions="0.6">
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Lista de Empleados" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <TableView fx:id="tablaEmpleados" prefHeight="400">
+                    <columns>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+                        <TableColumn fx:id="colUsuario" text="Usuario" prefWidth="150"/>
+                        <TableColumn fx:id="colRol" text="Rol" prefWidth="100"/>
+                        <TableColumn fx:id="colParqueadero" text="Parqueadero" prefWidth="150"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Datos del Empleado" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="10" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="250" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Usuario:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <TextField fx:id="txtUsuario" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                    <Label text="Contraseña:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <PasswordField fx:id="txtContrasena" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                    <Label text="Rol:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                    <ComboBox fx:id="cmbRol" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="250"/>
+
+                    <Label text="Parqueadero:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                    <ComboBox fx:id="cmbParqueadero" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="250"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnCrear" text="Crear" onAction="#crearEmpleado"
+                            style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizarEmpleado"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarEmpleado"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;"/>
+                    <Button text="Nuevo" onAction="#nuevoEmpleado"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                </HBox>
+            </VBox>
+        </SplitPane>
+    </VBox>
+
+</ScrollPane>

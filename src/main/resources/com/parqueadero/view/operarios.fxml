@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+        <?import javafx.geometry.Insets?>
+        <?import javafx.scene.control.Button?>
+        <?import javafx.scene.control.Label?>
+        <?import javafx.scene.image.ImageView?>
+        <?import javafx.scene.layout.BorderPane?>
+        <?import javafx.scene.layout.HBox?>
+        <?import javafx.scene.layout.StackPane?>
+        <?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="mainPanel" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.OperarioController">
+
+    <!-- ======= MENÚ LATERAL ======= -->
+    <left>
+        <VBox spacing="10" alignment="TOP_CENTER" style="-fx-background-color: #2c3e50;" prefWidth="200">
+            <Label text="Panel Operario" style="-fx-text-fill: white; -fx-font-size: 16px; -fx-padding: 15 0 10 0;"/>
+
+            <Button fx:id="btnRegistrarEntrada" text="Registrar Entrada"
+                    onAction="#abrirRegistrarEntrada"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-size: 14px;"
+                    prefWidth="160"/>
+
+            <Button fx:id="btnRegistrarSalida" text="Registrar Salida"
+                    onAction="#abrirRegistrarSalida"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px;"
+                    prefWidth="160"/>
+
+            <Button fx:id="btnCerrarSesion" text="Cerrar Sesión"
+                    onAction="#cerrarSesion"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-size: 14px;"
+                    prefWidth="160"/>
+
+            <VBox.margin>
+                <Insets top="20" left="10" right="10" bottom="10"/>
+            </VBox.margin>
+        </VBox>
+    </left>
+
+    <!-- ======= CONTENIDO PRINCIPAL ======= -->
+    <center>
+        <StackPane fx:id="panelContenido" style="-fx-background-color: #ecf0f1;">
+            <Label text="Bienvenido al Panel de Operario"
+                   style="-fx-font-size: 18px; -fx-text-fill: #2c3e50;"/>
+        </StackPane>
+    </center>
+
+    <!-- ======= PIE DE PÁGINA ======= -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" style="-fx-background-color: #34495e;" prefHeight="35">
+            <Label text="Sistema de Parqueadero © 2025"
+                   style="-fx-text-fill: white; -fx-padding: 0 20 0 0;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

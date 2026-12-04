@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.CajasController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Gestión de Cajas"
+               styleClass="label-title"/>
+
+        <SplitPane dividerPositions="0.5">
+            <!-- Panel izquierdo: Gestión de Cajas -->
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Lista de Cajas" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <TableView fx:id="tablaCajas" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="200"/>
+                        <TableColumn fx:id="colParqueadero" text="Parqueadero" prefWidth="200"/>
+                        <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+                <Separator/>
+
+                <Label text="Datos de la Caja" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <GridPane hgap="10" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="100"/>
+                        <ColumnConstraints minWidth="250" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                    <Label text="Parqueadero:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblParqueadero" GridPane.columnIndex="1" GridPane.rowIndex="1" 
+                           style="-fx-font-weight: bold;"/>
+
+                    <Label text="Activa:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <CheckBox fx:id="chkActiva" GridPane.columnIndex="1" GridPane.rowIndex="2" selected="true"/>
+                </GridPane>
+
+                <Label text="Nota: Las cajas se crean automáticamente al crear un parqueadero (una caja por parqueadero)."
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+                
+                <HBox spacing="10">
+                    <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizarCaja"
+                            style="-fx-background-color: #3498db; -fx-text-fill: white;" disable="true"/>
+                    <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarCaja"
+                            style="-fx-background-color: #e74c3c; -fx-text-fill: white;" disable="true"/>
+                    <Button text="Limpiar" onAction="#nuevaCaja"
+                            style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                </HBox>
+            </VBox>
+
+            <!-- Panel derecho: Asignación de Cajas a Operarios -->
+            <VBox spacing="15" style="-fx-padding: 20;">
+                <Label text="Operarios Asignados a esta Caja" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <TableView fx:id="tablaOperarios" prefHeight="200">
+                    <columns>
+                        <TableColumn fx:id="colOperarioNombre" text="Nombre" prefWidth="150"/>
+                        <TableColumn fx:id="colOperarioUsuario" text="Usuario" prefWidth="100"/>
+                    </columns>
+                </TableView>
+
+                <Separator/>
+
+                <Label text="Asignar Caja a Operario" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+                
+                <HBox spacing="10" alignment="CENTER_LEFT">
+                    <Label text="Operario:"/>
+                    <ComboBox fx:id="cmbOperarios" prefWidth="200"/>
+                    <Button fx:id="btnAsignarCaja" text="Asignar" onAction="#asignarCaja"
+                            style="-fx-background-color: #16a085; -fx-text-fill: white;"/>
+                </HBox>
+
+                <Button fx:id="btnDesasignarCaja" text="Desasignar Operario Seleccionado" onAction="#desasignarCaja"
+                        style="-fx-background-color: #c0392b; -fx-text-fill: white;" disable="true"/>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Label text="Nota: Seleccione una caja de la lista para ver y gestionar sus asignaciones a operarios."
+                       style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d; -fx-wrap-text: true;"/>
+            </VBox>
+        </SplitPane>
+    </VBox>
+
+</ScrollPane>
+

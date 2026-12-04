@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.AdminController"
+            prefWidth="1200" prefHeight="800"
+            stylesheets="@styles.css"
+            styleClass="main-container">
+
+    <top>
+        <VBox style="-fx-background-color: #2c3e50;">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label text="Sistema de Parqueadero - Administrador" 
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblBienvenida" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                <Label fx:id="lblCuposDisponibles" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" styleClass="sidebar-scroll" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox spacing="8" styleClass="sidebar" style="-fx-padding: 20;" prefWidth="220">
+                <!-- Sección: Gestión de Personal -->
+                <Label text="👥 GESTIÓN DE PERSONAL" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnEmpleados" text="👤 Empleados"
+                        onAction="#abrirEmpleados"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-empleados"/>
+                <Button fx:id="btnUsuarios" text="👥 Usuarios"
+                        onAction="#abrirUsuarios"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-usuarios"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Gestión de Servicios -->
+                <Label text="🚗 GESTIÓN DE SERVICIOS" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnMensualidades" text="📅 Mensualidades"
+                        onAction="#abrirMensualidades"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-mensualidades"/>
+                <Button fx:id="btnTarifas" text="💰 Tarifas" 
+                        onAction="#abrirTarifas"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-tarifas"/>
+                <Button fx:id="btnCupos" text="🅿️ Cupos" 
+                        onAction="#abrirCupos"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-cupos"/>
+                <Button fx:id="btnParqueaderos" text="🏢 Parqueaderos" 
+                        onAction="#abrirParqueaderos"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-parqueaderos"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Finanzas -->
+                <Label text="💵 FINANZAS" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnCajas" text="💼 Cajas" 
+                        onAction="#abrirCajas"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-cajas"/>
+                <Button fx:id="btnCierresCaja" text="📊 Cierres de Caja" 
+                        onAction="#abrirCierresCaja"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Reportes y Auditoría -->
+                <Label text="📈 REPORTES Y AUDITORÍA" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnReportes" text="📊 Reportes" 
+                        onAction="#abrirReportes"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-reportes"/>
+                <Button fx:id="btnAuditoria" text="🔍 Auditoría" 
+                        onAction="#abrirAuditoria"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-auditoria"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Configuración -->
+                <Label text="⚙️ CONFIGURACIÓN" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnConfiguracion" text="⚙️ Configuración" 
+                        onAction="#abrirConfiguracion"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-configuracion"/>
+                
+                <Region prefHeight="20"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <StackPane fx:id="panelContenido" styleClass="content-panel">
+            <Label text="Seleccione una opción del menú" 
+                   style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

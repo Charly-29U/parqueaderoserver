@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.OperarioController"
+            prefWidth="1200" prefHeight="800"
+            stylesheets="@styles.css"
+            styleClass="main-container">
+
+    <top>
+        <VBox style="-fx-background-color: #2c3e50;">
+            <HBox alignment="CENTER_LEFT" spacing="20" style="-fx-padding: 15;">
+                <Label text="Sistema de Parqueadero - Operario" 
+                       style="-fx-text-fill: white; -fx-font-size: 20px; -fx-font-weight: bold;"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label fx:id="lblBienvenida" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                <Label fx:id="lblCuposDisponibles" 
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+                <Label fx:id="lblHoraActual"
+                       style="-fx-text-fill: white; -fx-font-size: 14px;"/>
+
+            </HBox>
+        </VBox>
+    </top>
+
+    <left>
+        <ScrollPane fitToWidth="true" styleClass="sidebar-scroll" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+            <VBox spacing="8" styleClass="sidebar" style="-fx-padding: 20;" prefWidth="220">
+                <!-- Sección: Operaciones Principales -->
+                <Label text="🚗 OPERACIONES" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnRegistrarEntrada" text="✅ Registrar Entrada" 
+                        onAction="#abrirRegistrarEntrada"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-entrada"/>
+                <Button fx:id="btnRegistrarSalida" text="❌ Registrar Salida" 
+                        onAction="#abrirRegistrarSalida"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-salida"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Consultas -->
+                <Label text="🔍 CONSULTAS" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnCupos" text="🅿️ Ver Cupos" 
+                        onAction="#abrirCupos"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-cupos"/>
+                <Button fx:id="btnVehiculosDentro" text="🚙 Vehículos Dentro"
+                        onAction="#abrirVehiculosDentro"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-vehiculos"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Mensualidades -->
+                <Label text="📅 MENSUALIDADES" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnMensualidades" text="📝 Registrar Mensualidad"
+                        onAction="#abrirMensualidades"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-mensualidades"/>
+                <Button fx:id="btnUsuarioMensualidad" text="👥 Usuarios con Mensualidad"
+                        onAction="#abrirUsuarioMensualidad"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button"/>
+                
+                <Region styleClass="section-divider" prefHeight="15"/>
+                
+                <!-- Sección: Turnos -->
+                <Label text="⏰ TURNOS" styleClass="section-title" style="-fx-text-fill: #ecf0f1; -fx-font-size: 12px;"/>
+                <Button fx:id="btnAbrirTurno" text="🟢 Abrir Turno"
+                        onAction="#abrirTurno"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-turno"/>
+                <Button fx:id="btnCerrarTurno" text="🔴 Cerrar Turno"
+                        onAction="#cerrarTurno"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="sidebar-button button-turno-cerrar"/>
+                
+                <Region prefHeight="20"/>
+                
+                <!-- Cerrar Sesión -->
+                <Button fx:id="btnCerrarSesion" text="🚪 Cerrar Sesión" 
+                        onAction="#cerrarSesion"
+                        prefWidth="200" prefHeight="45"
+                        styleClass="button-secondary"/>
+            </VBox>
+        </ScrollPane>
+    </left>
+
+    <center>
+        <StackPane fx:id="panelContenido" styleClass="content-panel">
+            <Label text="Seleccione una opción del menú" 
+                   style="-fx-font-size: 16px; -fx-text-fill: #7f8c8d;"/>
+        </StackPane>
+    </center>
+
+</BorderPane>
+

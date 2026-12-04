@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.media.*?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.LoginController"
+            fx:id="rootPane"
+            prefWidth="900" prefHeight="520"
+            stylesheets="@styles.css"
+            style="-fx-background-color: transparent;">
+
+    <children>
+
+        <!-- 🔵 VIDEO DE FONDO SIEMPRE DETRÁS -->
+        <MediaView fx:id="videoBackground"
+                   preserveRatio="false"
+                   AnchorPane.topAnchor="0"
+                   AnchorPane.bottomAnchor="0"
+                   AnchorPane.leftAnchor="0"
+                   AnchorPane.rightAnchor="0"/>
+
+        <!-- 🔵 LIGERA CAPA OSCURA PARA QUE EL TEXTO SE LEA -->
+        <Rectangle width="900" height="520"
+                   fill="rgba(0,0,0,0.15)"
+                   AnchorPane.topAnchor="0"
+                   AnchorPane.bottomAnchor="0"
+                   AnchorPane.leftAnchor="0"
+                   AnchorPane.rightAnchor="0"/>
+
+        <!-- 🔵 PANEL DEL LOGIN CENTRADO -->
+        <VBox alignment="CENTER" spacing="15"
+              AnchorPane.topAnchor="0"
+              AnchorPane.bottomAnchor="0"
+              AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0">
+
+            <!-- LOGO -->
+            <ImageView fx:id="logoImage"
+                       fitWidth="140"
+                       preserveRatio="true"
+                       styleClass="login-logo">
+                <image>
+                    <Image url="@imagenes/logo.png" />
+                </image>
+            </ImageView>
+
+            <Label text="ACCESO DE PERSONAL" styleClass="login-title" />
+            <Label text="Ingrese sus credenciales para continuar" styleClass="login-subtitle"/>
+
+            <TextField fx:id="txtUsuario"
+                       promptText="Usuario"
+                       prefWidth="300"
+                       styleClass="login-field"/>
+
+            <PasswordField fx:id="txtPassword"
+                           promptText="Contraseña"
+                           prefWidth="300"
+                           styleClass="login-field"/>
+
+            <Button fx:id="btnLogin"
+                    text="Ingresar"
+                    prefWidth="200"
+                    onAction="#handleLogin"
+                    styleClass="login-button"/>
+
+            <Label fx:id="lblMensaje" styleClass="label-error"/>
+
+        </VBox>
+
+    </children>
+</AnchorPane>

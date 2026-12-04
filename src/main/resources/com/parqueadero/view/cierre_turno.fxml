@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parqueadero.controller.CierreTurnoController"
+      spacing="10"
+      stylesheets="@styles.css">
+    <Label text="Cierre de Turno / Cierre de Caja" styleClass="label-title"/>
+
+    <GridPane hgap="10" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints prefWidth="150"/>
+            <ColumnConstraints prefWidth="250"/>
+        </columnConstraints>
+
+        <Label text="Operario:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <Label fx:id="lblOperario" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+        <Label text="Caja:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <Label fx:id="lblCaja" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+        <Label text="Fecha inicio:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <Label fx:id="lblInicio" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+        <Label text="Monto inicial:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <Label fx:id="lblMontoInicial" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+        <Label text="Monto esperado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+        <Label fx:id="lblMontoEsperado" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+        <Label text="Monto contado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+        <TextField fx:id="txtMontoContado" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+        <Label text="Observaciones:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+        <TextArea fx:id="txtObservaciones" GridPane.rowIndex="6" GridPane.columnIndex="1" prefRowCount="3"/>
+    </GridPane>
+
+    <Label fx:id="lblMensaje" textFill="red"/>
+
+    <HBox spacing="10">
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Cancelar" onAction="#cancelar"/>
+        <Button text="Registrar Cierre" onAction="#registrarCierre"/>
+    </HBox>
+</VBox>

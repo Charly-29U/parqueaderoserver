@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.VehiculosDentroController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Vehículos Dentro"
+               styleClass="label-title"/>
+
+        <HBox spacing="10">
+            <Button text="🔄 Refrescar"
+                    onAction="#recargar"
+                    styleClass="button-primary"/>
+            <Label text="Lista de vehículos con ticket abierto actualmente"/>
+        </HBox>
+
+        <TableView fx:id="tblTickets" prefHeight="500">
+            <columns>
+                <TableColumn fx:id="colCodigo"
+                             text="Código Ticket"
+                             prefWidth="150"/>
+                <TableColumn fx:id="colPlaca"
+                             text="Placa"
+                             prefWidth="120"/>
+                <TableColumn fx:id="colCupo"
+                             text="Cupo"
+                             prefWidth="100"/>
+                <TableColumn fx:id="colFechaEntrada"
+                             text="Fecha Entrada"
+                             prefWidth="200"/>
+                <TableColumn fx:id="colTiempo"
+                             text="Tiempo Estacionado"
+                             prefWidth="180"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</ScrollPane>

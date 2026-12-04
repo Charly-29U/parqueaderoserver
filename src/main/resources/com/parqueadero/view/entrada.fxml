@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.EntradaController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Registro de Entrada"
+               styleClass="label-title"/>
+
+        <GridPane hgap="10" vgap="15">
+            <columnConstraints>
+                <ColumnConstraints minWidth="150" prefWidth="150"/>
+                <ColumnConstraints minWidth="300" prefWidth="300" hgrow="ALWAYS"/>
+            </columnConstraints>
+
+            <Label text="Placa:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="txtPlaca" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="Nombre:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="txtNombre" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <!-- CAMBIADO AQUÍ -->
+            <Label text="Correo:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <TextField fx:id="txtCorreo" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+            <Label text="Tipo de Vehículo:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <ComboBox fx:id="cmbTipoVehiculo" GridPane.columnIndex="1" GridPane.rowIndex="3" prefWidth="300"/>
+
+            <Label text="Cupo (Opcional):" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+            <ComboBox fx:id="cmbCupo" GridPane.columnIndex="1" GridPane.rowIndex="4" prefWidth="300"/>
+
+            <Label fx:id="lblCapacidad" GridPane.columnIndex="0" GridPane.rowIndex="5" GridPane.columnSpan="2"
+                   style="-fx-font-weight: bold; -fx-font-size: 14px;"/>
+        </GridPane>
+
+        <CheckBox fx:id="chkCupoAutomatico"
+                  text="Asignar cupo automáticamente si no selecciono uno"
+                  />
+
+        <Button fx:id="btnRegistrarEntrada" text="✅ Registrar Entrada"
+                onAction="#registrarEntrada"
+                prefWidth="200" prefHeight="45"
+                styleClass="button-success"/>
+
+        <Separator/>
+
+        <VBox fx:id="vboxQR" spacing="10" alignment="CENTER"
+              style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+        </VBox>
+    </VBox>
+
+</ScrollPane>

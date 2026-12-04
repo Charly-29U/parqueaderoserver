@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard Parqueadero</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            margin: 0;
+            padding: 10px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 16px;
+        }
+        .card {
+            padding: 10px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            background: #ffffff;
+        }
+        h3 {
+            margin-top: 0;
+            font-size: 14px;
+        }
+        canvas {
+            width: 100% !important;
+            height: 220px !important;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="grid">
+    <div class="card">
+        <h3>Evolución diaria de ingresos (Tickets)</h3>
+        <canvas id="chartIngresosDiarios"></canvas>
+    </div>
+
+    <div class="card">
+        <h3>Ingresos por empleado (Tickets)</h3>
+        <canvas id="chartIngresosEmpleado"></canvas>
+    </div>
+</div>
+
+<script>
+    let chartIngresosDiarios;
+    let chartIngresosEmpleado;
+
+    function createCharts() {
+        const ctx1 = document.getElementById('chartIngresosDiarios').getContext('2d');
+        const ctx2 = document.getElementById('chartIngresosEmpleado').getContext('2d');
+
+        chartIngresosDiarios = new Chart(ctx1, {
+            type: 'line',
+            data: { labels: [], datasets: [{ label: 'Tickets', data: [] }] },
+            options: {
+                responsive: true,
+                tension: 0.3
+            }
+        });
+
+        chartIngresosEmpleado = new Chart(ctx2, {
+            type: 'bar',
+            data: { labels: [], datasets: [{ label: 'Ingresos', data: [] }] },
+            options: {
+                indexAxis: 'y',
+                responsive: true
+            }
+        });
+    }
+
+    function updateDashboard(data) {
+        if (!chartIngresosDiarios || !chartIngresosEmpleado) {
+            createCharts();
+        }
+
+        // Ingresos diarios (data.ingresosTicketsPorDia es un objeto {fecha: valor})
+        const fechas = Object.keys(data.ingresosTicketsPorDia || {});
+        const valores = Object.values(data.ingresosTicketsPorDia || {});
+
+        chartIngresosDiarios.data.labels = fechas;
+        chartIngresosDiarios.data.datasets[0].data = valores;
+        chartIngresosDiarios.update();
+
+        // Ingresos por empleado (data.ingresosPorEmpleado {empleado: valor})
+        const empleados = Object.keys(data.ingresosPorEmpleado || {});
+        const valoresEmp = Object.values(data.ingresosPorEmpleado || {});
+
+        chartIngresosEmpleado.data.labels = empleados;
+        chartIngresosEmpleado.data.datasets[0].data = valoresEmp;
+        chartIngresosEmpleado.update();
+    }
+
+    // Por si el WebView llama la función antes de cargar todo
+    window.updateDashboard = updateDashboard;
+</script>
+</body>
+</html>

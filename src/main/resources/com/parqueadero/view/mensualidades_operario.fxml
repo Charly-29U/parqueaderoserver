@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.MensualidadesOperarioController"
+            stylesheets="@styles.css">
+
+    <center>
+        <VBox spacing="15" style="-fx-padding: 20;">
+            <Label text="Registro de Mensualidades"
+                   styleClass="label-title"/>
+
+            <GridPane hgap="10" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="150"/>
+                    <ColumnConstraints halignment="LEFT" minWidth="250"/>
+                </columnConstraints>
+
+                <Label text="Placa:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtPlaca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Correo:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCorreo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Tipo de vehículo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="comboTipoVehiculo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Cupo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="comboCupo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Precio mensual estimado:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                <Label fx:id="lblPrecioMensual"
+                       GridPane.rowIndex="4" GridPane.columnIndex="1"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Valor pagado:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtValorPagadoMensual" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                <Label text="Cambio:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                <Label fx:id="lblCambioMensual" GridPane.rowIndex="6" GridPane.columnIndex="1"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Fecha inicio:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dateInicio" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                <Label text="Fecha fin:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                <DatePicker fx:id="dateFin" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <HBox spacing="10">
+                <Button text="Registrar mensualidad"
+                        fx:id="btnRegistrar"
+                        onAction="#registrarMensualidad"
+                        style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Button text="Generar Factura Electrónica"
+                        fx:id="btnFacturaElectronica"
+                        onAction="#generarYEnviarFacturaElectronica"
+                        style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                <Label fx:id="lblMensaje" style="-fx-text-fill: #7f8c8d;"/>
+            </HBox>
+
+            <Separator/>
+
+            <Label text="Nota: esta pantalla está pensada para que el operario registre usuarios con mensualidad ya acordada con el administrador."
+                   wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+
+        </VBox>
+    </center>
+
+</BorderPane>

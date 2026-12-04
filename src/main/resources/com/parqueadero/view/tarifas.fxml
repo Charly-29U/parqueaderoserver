@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.TarifasController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Configuración de Tarifas" 
+               styleClass="label-title"/>
+
+        <VBox spacing="15" style="-fx-padding: 20; -fx-background-color: white; -fx-border-color: #bdc3c7; -fx-border-radius: 5;">
+            <Label fx:id="lblTarifaActual" 
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Label fx:id="lblMinutosGracia" 
+                   style="-fx-font-size: 14px;"/>
+
+            <Separator/>
+
+            <GridPane hgap="10" vgap="15">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="200"/>
+                    <ColumnConstraints minWidth="200" hgrow="ALWAYS"/>
+                </columnConstraints>
+
+                <Label text="Minutos por fracción:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="txtMinutos" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+
+                <Label text="Precio por fracción ($):" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="txtPrecio" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Factor Carro:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="txtFactorCarro" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Factor Moto:" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="txtFactorMoto" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Factor Bicicleta:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="txtFactorBicicleta" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+
+                <Label text="Mensualidad Carro ($):" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="txtMensualCarro" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                <Label text="Mensualidad Moto ($):" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <TextField fx:id="txtMensualMoto" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+
+                <Label text="Mensualidad Bicicleta ($):" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                <TextField fx:id="txtMensualBicicleta" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            </GridPane>
+
+            <Button text="Guardar Tarifa" onAction="#guardarTarifa"
+                    prefWidth="200" prefHeight="40"
+                    style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </VBox>
+    </VBox>
+
+</ScrollPane>
+

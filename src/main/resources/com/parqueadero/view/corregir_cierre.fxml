@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/8"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.parqueadero.controller.CorregirCierreController"
+      spacing="15"
+      stylesheets="@styles.css">
+
+    <Label text="Corregir Cierre Rechazado" styleClass="label-title"/>
+
+    <Label text="Monto contado (corregido):"/>
+    <TextField fx:id="txtMontoCorregido" />
+
+    <Label text="Observaciones:"/>
+    <TextArea fx:id="txtObservaciones" prefHeight="100"/>
+
+    <Button text="Enviar Corrección" onAction="#guardarCorreccion"
+            style="-fx-background-color: #5cb85c; -fx-text-fill: white;" />
+
+</VBox>

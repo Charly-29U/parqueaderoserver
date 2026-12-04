@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.ConfiguracionController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+
+        <!-- Título principal -->
+        <Label text="Configuración"
+               styleClass="label-title"/>
+
+        <!-- Bloque: Cuenta y sesión -->
+        <VBox spacing="10"
+              style="-fx-padding: 20; -fx-background-color: white;
+                     -fx-border-color: #bdc3c7; -fx-border-radius: 5;
+                     -fx-background-radius: 5;">
+            <Label text="Cuenta y sesión"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <Label text="Usuario actual:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblUsuarioActual" text="—"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Rol:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblRolUsuario" text="—"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Último acceso:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblUltimoAcceso" text="—"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Separator/>
+
+            <Button fx:id="btnCerrarSesionConfig"
+                    text="Cerrar sesión"
+                    onAction="#cerrarSesion"
+                    style="-fx-background-color: #e74c3c; -fx-text-fill: white;
+                           -fx-font-weight: bold; -fx-padding: 8 16 8 16;"/>
+        </VBox>
+
+        <!-- Bloque: Información del sistema -->
+        <VBox spacing="10"
+              style="-fx-padding: 20; -fx-background-color: white;
+                     -fx-border-color: #bdc3c7; -fx-border-radius: 5;
+                     -fx-background-radius: 5;">
+            <Label text="Información del sistema"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <GridPane hgap="10" vgap="6">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="30"/>
+                    <ColumnConstraints percentWidth="70"/>
+                </columnConstraints>
+
+                <Label text="Nombre del parqueadero:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <Label fx:id="lblNombreParqueadero" text="Server CMS"
+                       GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Nombre del sistema:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <Label fx:id="lblNombreSistema" text="Sistema de Parqueadero - Server CMS"
+                       GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Versión:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <Label fx:id="lblVersionSistema" text="v1.0.0"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Soporte:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <Label fx:id="lblCorreoSoporte" text="servercms0@gmail.com"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+            </GridPane>
+
+            <Label text="En esta sección podrás configurar parámetros generales del sistema, datos del parqueadero, logo, impresoras y plantillas de tickets."
+                   wrapText="true"
+                   style="-fx-font-size: 12px; -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+
+        <!-- Bloque: Ajustes de ticket -->
+        <VBox spacing="15"
+              style="-fx-padding: 20; -fx-background-color: white;
+                     -fx-border-color: #bdc3c7; -fx-border-radius: 5;
+                     -fx-background-radius: 5;">
+            <Label text="Ajustes de ticket"
+                   style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+            <HBox spacing="20">
+                <!-- Controles de configuración -->
+                <VBox spacing="10" prefWidth="350">
+                    <Label text="Mensaje de pie de ticket:"/>
+                    <TextArea fx:id="txtMensajePie"
+                              promptText="Ej: Gracias por usar Server CMS – conserve este ticket."
+                              prefRowCount="3"/>
+
+                    <Label text="Mensaje legal:"/>
+                    <TextArea fx:id="txtMensajeLegal"
+                              promptText="Ej: El parqueadero no se hace responsable por objetos dejados dentro del vehículo."
+                              prefRowCount="3"/>
+
+                    <HBox spacing="20">
+                        <CheckBox fx:id="chkMostrarLogo" text="Mostrar logo en ticket"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Vista previa del ticket: estilo correo -->
+                <StackPane fx:id="ticketPreviewContainer"
+                           prefWidth="360" prefHeight="420"
+                           style="-fx-padding: 0;">
+
+                    <VBox fx:id="ticketPreview"
+                          alignment="TOP_CENTER"
+                          spacing="12"
+                          prefWidth="300"
+                          style="
+                              -fx-background-color: white;
+                              -fx-border-color: #d5d8dc;
+                              -fx-border-radius: 6;
+                              -fx-background-radius: 6;
+                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 12, 0.2, 0, 2);
+                              -fx-padding: 20;
+                          ">
+
+                        <!-- Título -->
+                        <Label fx:id="lblPreviewHeader"
+                               text="TICKET DE ENTRADA"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+
+                        <Separator/>
+
+                        <!-- Datos principales -->
+                        <VBox spacing="6" alignment="CENTER_LEFT">
+                            <Label fx:id="lblPreviewCodigo"
+                                   text="Código de ticket: TKT000001"
+                                   style="-fx-font-size: 12px;"/>
+
+                            <Label fx:id="lblPreviewPlaca"
+                                   text="Placa: ABC123"
+                                   style="-fx-font-size: 12px;"/>
+
+                            <Label fx:id="lblPreviewFecha"
+                                   text="Fecha: 24/11/2025 20:44"
+                                   style="-fx-font-size: 12px;"/>
+
+                            <Label fx:id="lblPreviewCupo"
+                                   text="Cupo: C05"
+                                   style="-fx-font-size: 12px;"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <!-- QR placeholder similar al correo -->
+                        <VBox spacing="10" alignment="CENTER">
+                            <ImageView fitWidth="180" fitHeight="180" preserveRatio="true">
+                                <image>
+                                    <!-- QR genérico solo como demostración -->
+                                    <Image url="https://api.qrserver.com/v1/create-qr-code/?size=180x180&amp;data=SERVER%20CMS%20TICKET"/>
+                                </image>
+                            </ImageView>
+
+                            <Label text="Presenta este QR al salir. También lo adjuntamos como archivo PNG."
+                                   wrapText="true"
+                                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+                        </VBox>
+
+                        <Separator/>
+
+                        <!-- Mensajes configurables -->
+                        <VBox spacing="4" alignment="CENTER">
+                            <Label fx:id="lblPreviewPie"
+                                   text="Gracias por usar Server CMS – conserve este ticket."
+                                   wrapText="true"
+                                   style="-fx-font-size: 11px;"/>
+
+                            <Label fx:id="lblPreviewLegal"
+                                   text="El parqueadero no se hace responsable por objetos dejados dentro del vehículo."
+                                   wrapText="true"
+                                   style="-fx-font-size: 10px; -fx-text-fill: #7f8c8d;"/>
+                        </VBox>
+
+                    </VBox>
+                </StackPane>
+
+            </HBox>
+
+            <Label text="Los cambios en estos mensajes se aplicarán a los tickets que se generen desde el módulo de Entradas."
+                   wrapText="true"
+                   style="-fx-font-size: 11px; -fx-text-fill: #7f8c8d;"/>
+        </VBox>
+
+    </VBox>
+
+</ScrollPane>

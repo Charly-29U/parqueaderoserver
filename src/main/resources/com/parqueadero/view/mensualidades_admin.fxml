@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.control.cell.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.image.Image?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.MensualidadesAdminController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="16" style="-fx-padding: 20;">
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="Gestión de Mensualidades" styleClass="label-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Filtrar por Parqueadero:"/>
+            <ComboBox fx:id="cmbFiltroParqueadero" prefWidth="200"/>
+        </HBox>
+
+        <SplitPane dividerPositions="0.62">
+
+            <!-- LEFT: tabla -->
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <Label text="Usuarios con Mensualidad" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+                <TableView fx:id="tablaMensualidades" prefHeight="520">
+                    <columns>
+                        <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                        <TableColumn fx:id="colPlaca" text="Placa" prefWidth="100"/>
+                        <TableColumn fx:id="colNombre" text="Nombre" prefWidth="160"/>
+                        <TableColumn fx:id="colCupo" text="Cupo" prefWidth="80"/>
+                        <TableColumn fx:id="colFechaInicio" text="Inicio" prefWidth="100"/>
+                        <TableColumn fx:id="colFechaFin" text="Fin" prefWidth="100"/>
+                        <TableColumn fx:id="colValorPagado" text="Valor pagado" prefWidth="100"/>
+                        <TableColumn fx:id="colFechaPago" text="Fecha pago" prefWidth="140"/>
+                        <TableColumn fx:id="colActivo" text="Estado" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- RIGHT: formulario -->
+            <VBox spacing="12" style="-fx-padding: 10;">
+                <Label text="Editar / Crear Mensualidad" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                <GridPane hgap="10" vgap="12">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120"/>
+                        <ColumnConstraints minWidth="240" hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="Placa:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPlaca" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                    <Label text="Nombre:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtNombre" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                    <Label text="Tipo Vehículo:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbTipoVehiculo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                    <Label text="Correo:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtCorreo" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                    <Label text="Cupo:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cmbCupo" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                    <Label text="Inicio:" GridPane.rowIndex="5" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpInicio" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                    <Label text="Fin:" GridPane.rowIndex="6" GridPane.columnIndex="0"/>
+                    <DatePicker fx:id="dpFin" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+
+                    <Label text="Valor pagado:" GridPane.rowIndex="7" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtValorPagado" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+
+                    <!-- NUEVOS LABELS -->
+                    <Label text="Precio mensual:" GridPane.rowIndex="8" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblPrecioMensual" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+
+                    <Label text="Cambio:" GridPane.rowIndex="9" GridPane.columnIndex="0"/>
+                    <Label fx:id="lblCambioMensual" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+
+                    <Label text="Activo:" GridPane.rowIndex="10" GridPane.columnIndex="0"/>
+                    <CheckBox fx:id="chkActivo" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+                </GridPane>
+
+                <HBox spacing="10">
+                    <Button fx:id="btnCrear" text="Crear" onAction="#crear" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+                    <Button fx:id="btnActualizar" text="Actualizar" onAction="#actualizar" style="-fx-background-color: #3498db; -fx-text-fill: white;"/>
+                    <Button fx:id="btnRenovar" text="Renovar" onAction="#renovar" style="-fx-background-color: #e67e22; -fx-text-fill: white;"/>
+                    <Button text="Nuevo" onAction="#nuevo" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+                </HBox>
+
+                <Label fx:id="lblMensaje" style="-fx-font-size:12px;"/>
+            </VBox>
+        </SplitPane>
+    </VBox>
+</ScrollPane>

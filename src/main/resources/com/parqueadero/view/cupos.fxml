@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.scene.shape.Rectangle?>
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.CuposController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+        <Label text="Estado de Cupos"
+               styleClass="label-title"/>
+
+        <Label fx:id="lblParqueadero"
+               style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #3498db;"/>
+
+        <HBox spacing="20">
+            <Label fx:id="lblDisponibles"
+                   style="-fx-font-size: 14px; -fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+            <Label fx:id="lblOcupados"
+                   style="-fx-font-size: 14px; -fx-text-fill: #e74c3c; -fx-font-weight: bold;"/>
+            <Label fx:id="lblReservados"
+                   style="-fx-font-size: 14px; -fx-text-fill: #f39c12; -fx-font-weight: bold;"/>
+            <Label fx:id="lblMantenimientos"
+                   style="-fx-font-size: 14px; -fx-text-fill: #95a5a6; -fx-font-weight: bold;"/>
+            <Label fx:id="lblTotal"
+                   style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+        </HBox>
+
+        <Separator/>
+
+
+        <HBox spacing="20">
+            <HBox spacing="5">
+                <Rectangle width="20" height="20" fill="#2ecc71"/>
+                <Label text="Libre"/>
+            </HBox>
+            <HBox spacing="5">
+                <Rectangle width="20" height="20" fill="#e74c3c"/>
+                <Label text="Ocupado"/>
+            </HBox>
+            <HBox spacing="5">
+                <Rectangle width="20" height="20" fill="#f39c12"/>
+                <Label text="Reservado"/>
+            </HBox>
+            <HBox spacing="5">
+                <Rectangle width="20" height="20" fill="#95a5a6"/>
+                <Label text="Mantenimiento"/>
+            </HBox>
+        </HBox>
+
+        <Separator/>
+
+        <GridPane fx:id="gridCupos"
+                  hgap="15"
+                  vgap="15"
+                  alignment="CENTER">
+
+            <!-- 5 columnas de tamaño fijo -->
+            <columnConstraints>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints prefWidth="110"/>
+                <ColumnConstraints prefWidth="110"/>
+            </columnConstraints>
+
+            </GridPane>
+    </VBox>
+
+</ScrollPane>
+

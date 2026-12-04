@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" 
+            fx:controller="com.parqueadero.controller.AuditoriaController"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 20;">
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <Label styleClass="label-title" text="Módulo de Auditoría" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblTotalRegistros" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #3498db;" />
+        </HBox>
+
+        <!-- Panel de Filtros -->
+        <VBox spacing="15" style="-fx-background-color: #ecf0f1; -fx-padding: 15; -fx-background-radius: 5;">
+            <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Filtros de Búsqueda" />
+            
+            <GridPane hgap="15" vgap="10">
+                <columnConstraints>
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" />
+                    <ColumnConstraints halignment="RIGHT" minWidth="120" />
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="200" />
+                </columnConstraints>
+
+                <Label text="Fecha Inicio:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <DatePicker fx:id="dpFechaInicio" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Fecha Fin:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <DatePicker fx:id="dpFechaFin" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text=" " GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cmbRol" visible="false" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Tipo Evento:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cmbTipoEvento" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label text="Categoría:" GridPane.rowIndex="1" />
+                <ComboBox fx:id="cmbCategoria" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Empleado:" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                <ComboBox fx:id="cmbEmpleado" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+
+                <Label text="Búsqueda:" GridPane.columnIndex="0" GridPane.rowIndex="3" />
+                <TextField fx:id="txtBusqueda" promptText="Buscar en descripción, acción, usuario..." GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="3" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+            </GridPane>
+
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button fx:id="btnBuscar" onAction="#buscar" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" text="Buscar" />
+                <Button fx:id="btnLimpiar" onAction="#limpiarFiltros" style="-fx-background-color: #95a5a6; -fx-text-fill: white;" text="Limpiar Filtros" />
+                <Button fx:id="btnExportarPDF" onAction="#exportarPDF" style="-fx-background-color: #e74c3c; -fx-text-fill: white;" text="Exportar PDF" />
+                <Button fx:id="btnExportarExcel" onAction="#exportarExcel" style="-fx-background-color: #27ae60; -fx-text-fill: white;" text="Exportar Excel" />
+            </HBox>
+        </VBox>
+
+        <!-- Tabla de Resultados -->
+        <VBox spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Registros de Auditoría" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnAnterior" onAction="#paginaAnterior" text="◄ Anterior" />
+                <Label fx:id="lblPagina" text="Página 1" />
+                <Button fx:id="btnSiguiente" onAction="#paginaSiguiente" text="Siguiente ►" />
+            </HBox>
+
+            <TableView fx:id="tablaAuditoria" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="colFecha" prefWidth="150" sortable="true" text="Fecha/Hora" />
+                    <TableColumn fx:id="colEmpleado" prefWidth="150" sortable="true" text="Empleado" />
+                    <TableColumn fx:id="colRol" prefWidth="80" sortable="true" text="Rol" />
+                    <TableColumn fx:id="colCategoria" prefWidth="120" sortable="true" text="Categoría" />
+                    <TableColumn fx:id="colAccion" prefWidth="150" sortable="true" text="Acción" />
+                    <TableColumn fx:id="colDescripcion" prefWidth="300" sortable="true" text="Descripción" />
+                    <TableColumn fx:id="colEntidad" prefWidth="100" sortable="true" text="Entidad" />
+                </columns>
+            </TableView>
+        </VBox>
+
+        <!-- Panel de Detalles -->
+        <VBox spacing="10" style="-fx-background-color: #f8f9fa; -fx-padding: 15; -fx-background-radius: 5;">
+            <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Detalles del Evento Seleccionado" />
+            <TextArea fx:id="txtDetalles" editable="false" prefHeight="100" wrapText="true" />
+        </VBox>
+    </VBox>
+
+</ScrollPane>

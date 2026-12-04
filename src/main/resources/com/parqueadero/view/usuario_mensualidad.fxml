@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.parqueadero.controller.UsuarioMensualidadController"
+            fitToWidth="true"
+            stylesheets="@styles.css">
+
+    <VBox spacing="20" style="-fx-padding: 30;">
+
+        <!-- TÍTULO -->
+        <Label text="Listado de Mensualidades"
+               styleClass="label-title"/>
+
+        <!-- BOTÓN Y DESCRIPCIÓN -->
+        <HBox spacing="10">
+            <Button text="🔄 Recargar"
+                    onAction="#recargar"
+                    styleClass="button-primary"
+                    style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+            <Label text="Usuarios con mensualidad activa y registrada"/>
+        </HBox>
+
+        <!-- TABLA -->
+        <TableView fx:id="tblMensualidades" prefHeight="500">
+
+            <columns>
+
+                <TableColumn fx:id="colId"
+                             text="ID"
+                             prefWidth="60"/>
+
+                <TableColumn fx:id="colUsuario"
+                             text="Usuario"
+                             prefWidth="180"/>
+
+                <TableColumn fx:id="colCupo"
+                             text="Cupo"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="colFechaInicio"
+                             text="Inicio"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="colFechaFin"
+                             text="Fin"
+                             prefWidth="120"/>
+
+                <TableColumn fx:id="colActivo"
+                             text="Estado"
+                             prefWidth="100"/>
+
+                <TableColumn fx:id="colValorPago"
+                             text="Pago"
+                             prefWidth="100"/>
+
+                <TableColumn fx:id="colFechaPago"
+                             text="Fecha de Pago"
+                             prefWidth="140"/>
+
+            </columns>
+        </TableView>
+
+    </VBox>
+
+</ScrollPane>

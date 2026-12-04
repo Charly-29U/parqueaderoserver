@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.parqueadero.controller.CierresCajaAdminController"
+      spacing="10"
+      stylesheets="@styles.css">
+    <Label text="Cierres de Caja Pendientes" styleClass="label-title"/>
+
+    <TableView fx:id="tblCierres" prefHeight="400">
+        <columns>
+            <TableColumn fx:id="colId" text="ID"/>
+            <TableColumn fx:id="colOperario" text="Operario"/>
+            <TableColumn fx:id="colCaja" text="Caja"/>
+            <TableColumn fx:id="colInicio" text="Inicio Turno"/>
+            <TableColumn fx:id="colCierre" text="Cierre Turno"/>
+            <TableColumn fx:id="colMontoInicial" text="Monto Inicial"/>
+            <TableColumn fx:id="colMontoFinal" text="Monto Contado"/>
+            <TableColumn fx:id="colEsperado" text="Monto Esperado"/>
+            <TableColumn fx:id="colMontoCorregido" text="Monto corregido"/>
+            <TableColumn fx:id="colDiferencia" text="Diferencia"/>
+            <TableColumn fx:id="colEstado" text="Estado"/>
+            <TableColumn fx:id="colObsCorreccion" text="Obs. Corrección"/>
+            <TableColumn fx:id="colFechaCorreccion" text="Fecha Correc."/>
+
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Refrescar" onAction="#refrescar"/>
+        <Button text="Ver Detalle" onAction="#verDetalle"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="Rechazar" onAction="#rechazar"/>
+        <Button text="Aprobar" onAction="#aprobar"/>
+    </HBox>
+
+    <Label fx:id="lblMensaje" textFill="red"/>
+</VBox>

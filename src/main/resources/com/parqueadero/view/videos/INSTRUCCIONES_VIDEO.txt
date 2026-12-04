@@ -1,0 +1,45 @@
+═══════════════════════════════════════════════════════════════
+  INSTRUCCIONES PARA ACTIVAR EL VIDEO DE FONDO EN EL LOGIN
+═══════════════════════════════════════════════════════════════
+
+📍 UBICACIÓN DEL VIDEO:
+
+Coloca tu archivo de video en esta carpeta con el nombre EXACTO:
+  fondo.mp4
+
+Ruta completa:
+  src/main/resources/com/parqueadero/view/videos/fondo.mp4
+
+═══════════════════════════════════════════════════════════════
+
+📋 REQUISITOS DEL VIDEO:
+
+✅ Formato: MP4
+✅ Nombre: fondo.mp4 (EXACTO, en minúsculas)
+✅ Codec: H.264 (recomendado para mejor compatibilidad)
+✅ Resolución: Cualquiera (se ajustará automáticamente)
+✅ Duración: Cualquiera (se reproducirá en bucle)
+
+═══════════════════════════════════════════════════════════════
+
+🔧 PASOS PARA ACTIVAR EL VIDEO:
+
+1. Obtén o crea tu video en formato MP4
+2. Renombra el archivo a: fondo.mp4 (en minúsculas)
+3. Copia el archivo a la carpeta:
+   src/main/resources/com/parqueadero/view/videos/
+4. Reinicia la aplicación
+5. El video se reproducirá automáticamente como fondo del login
+
+═══════════════════════════════════════════════════════════════
+
+💡 NOTAS IMPORTANTES:
+
+• El video se reproducirá en bucle automáticamente
+• El video estará silenciado (sin audio)
+• Si el video no se encuentra, la aplicación funcionará normalmente
+  con el fondo de gradiente
+• El video debe estar en formato MP4 para garantizar compatibilidad
+• El nombre del archivo DEBE ser exactamente: fondo.mp4
+
+═══════════════════════════════════════════════════════════════
